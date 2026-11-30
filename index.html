@@ -83,6 +83,13 @@
   body.cfg .zones{display:block;position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);max-height:88vh;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch;z-index:4000;margin:0;border-radius:16px 16px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.5)}
   .sheet-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
   .sheet-h h2{margin:0}
+  .mapcol{display:flex;flex-direction:column;min-height:0;min-width:0;height:100%}
+  .mapcol .mapwrap{flex:1;min-height:0}
+  .reset-btn{width:100%;margin-top:8px;flex:none}
+  @media(max-width:800px){
+    .mapcol{order:2;position:sticky;top:env(safe-area-inset-top);z-index:900;height:auto;margin-bottom:12px;padding-bottom:4px;background:var(--bg)}
+    .mapcol .mapwrap{order:0;position:relative;top:auto;z-index:auto;margin-bottom:0;flex:none}
+  }
   [hidden]{display:none!important}
   header{flex-wrap:nowrap;align-items:center;gap:12px}
   .ht{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1;min-width:0}
@@ -139,7 +146,7 @@
   </div>
 <button id="cfgBtn" class="cfg-btn" type="button" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>Configuración · Zonas y cargo por envío</span></button>
 </aside>
-<div class="mapwrap"><div id="map"></div><div id="mapNote" hidden>No cargó el mapa satelital. Se muestran los contornos de cada CP; revisa tu conexión a internet.</div></div>
+<div class="mapcol"><div class="mapwrap"><div id="map"></div><div id="mapNote" hidden>No cargó el mapa satelital. Se muestran los contornos de cada CP; revisa tu conexión a internet.</div></div><button class="sec reset-btn" id="resetView" type="button">↺ Restablecer</button></div>
 </div>
 
 <div id="cfgBack" hidden></div>
@@ -407,6 +414,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 
+/* ===== restablecer consulta y mapa ===== */
+$('resetView').onclick=()=>{ $('q').value='';$('q').blur();consulta(false);saveState();map.setView([origin.lat,origin.lng],12,{animate:true}); };
 /* ===== panel de configuración ===== */
 const cfgOpen=o=>{document.body.classList.toggle('cfg',o);$('cfgBack').hidden=!o;};
 $('cfgBtn').onclick=()=>cfgOpen(true);$('cfgClose').onclick=()=>cfgOpen(false);$('cfgBack').onclick=()=>cfgOpen(false);
