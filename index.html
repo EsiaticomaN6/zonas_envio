@@ -74,8 +74,9 @@
   }
   .leaflet-container{-webkit-tap-highlight-color:transparent}
   [hidden]{display:none!important}
-  .cfg-btn{flex:none;margin-left:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;width:44px;height:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center}
-  .logo{margin-left:0!important}
+  .cfg-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin:0 0 12px;padding:10px 14px;background:var(--card);color:var(--link);border:1px solid #0184c9;border-radius:10px;font-weight:600;order:4}
+  .cfg-btn svg{flex:none}
+  .logo{margin-left:auto}
   #cfgBack{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:3500}
   .zones{display:none}
   body.cfg{overflow:hidden}
@@ -113,7 +114,7 @@
 </style>
 </head>
 <body>
-<header><div class="ht"><h1>Zonas de envío · Jánova Médica</h1><span>Códigos postales dentro de un radio desde la bodega (CDMX y Edomex)</span></div><button id="cfgBtn" class="cfg-btn" type="button" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></button><img class="logo" src="icons/logo.png" alt="Jánova Médica" width="48" height="48"></header>
+<header><div class="ht"><h1>Zonas de envío · Jánova Médica</h1><span>Códigos postales dentro de un radio desde la bodega (CDMX y Edomex)</span></div><img class="logo" src="icons/logo.png" alt="Jánova Médica" width="48" height="48"></header>
 <div class="wrap">
 <aside>
   <div class="card">
@@ -136,6 +137,7 @@
     <div id="sum" class="msg" hidden></div>
     <div id="list" hidden></div>
   </div>
+<button id="cfgBtn" class="cfg-btn" type="button" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h10M18 18h2"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><span>Configuración · Zonas y cargo por envío</span></button>
 </aside>
 <div class="mapwrap"><div id="map"></div><div id="mapNote" hidden>No cargó el mapa satelital. Se muestran los contornos de cada CP; revisa tu conexión a internet.</div></div>
 </div>
