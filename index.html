@@ -85,7 +85,7 @@
   .sheet-h h2{margin:0}
   [hidden]{display:none!important}
   header{flex-wrap:nowrap;align-items:center;gap:12px}
-  .ht{display:flex;gap:2px 12px;align-items:baseline;flex-wrap:wrap;flex:1;min-width:0}
+  .ht{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1;min-width:0}
   .logo{flex:none;width:48px;height:48px;margin-left:auto;display:block}
   @media(max-width:800px){.logo{width:44px;height:44px}}
   /* ===== MODO OSCURO ===== */
@@ -114,7 +114,7 @@
 </style>
 </head>
 <body>
-<header><div class="ht"><h1>Zonas de envío · Jánova Médica</h1><span>Códigos postales dentro de un radio desde la bodega (CDMX y Edomex)</span></div><img class="logo" src="icons/logo.png" alt="Jánova Médica" width="48" height="48"></header>
+<header><div class="ht"><h1>Zonas de envío · Jánova Médica</h1><span>© 2026</span></div><img class="logo" src="icons/logo.png" alt="Jánova Médica" width="48" height="48"></header>
 <div class="wrap">
 <aside>
   <div class="card">
@@ -354,7 +354,7 @@ $('qb').onclick=()=>consulta(true,true);
 $('q').addEventListener('input',saveState);
 $('resetZones').onclick=()=>{ if(confirm('¿Restablecer zonas y cargos a los valores originales?')){ zones=JSON.parse(JSON.stringify(ZONES_DEFAULT)); renderZoneTable(); redraw(); } };
 map.on('moveend',()=>{ const c=map.getCenter(); saved.view={lat:c.lat,lng:c.lng,z:map.getZoom()}; saveState(); });
-$('q').addEventListener('input',()=>{$('q').value=$('q').value.replace(/\D/g,'').slice(0,5);consulta(true);});
+$('q').addEventListener('input',()=>{$('q').value=$('q').value.replace(/\D/g,'').slice(0,5);consulta(false);});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')consulta(true,true);});
 $('showAll').addEventListener('change',redraw);
 
