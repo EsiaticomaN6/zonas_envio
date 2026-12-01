@@ -1,4 +1,4 @@
-const CACHE = 'janova-zonas-v15';
+const CACHE = 'janova-zonas-v19';
 const TILES = 'janova-tiles-v1';
 const MAX_TILES = 600;
 const SHELL = [
@@ -6,7 +6,8 @@ const SHELL = [
   'vendor/leaflet.js', 'vendor/leaflet.css',
   'vendor/images/layers.png', 'vendor/images/layers-2x.png',
   'vendor/images/marker-icon.png', 'vendor/images/marker-icon-2x.png', 'vendor/images/marker-shadow.png',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo.png'
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/logo.png',
+  'favicon.ico', 'icons/favicon-32.png', 'icons/favicon-16.png'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
