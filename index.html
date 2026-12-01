@@ -120,9 +120,16 @@
   .leaflet-tooltip-top:before{border-top-color:var(--card)}.leaflet-tooltip-bottom:before{border-bottom-color:var(--card)}
   .leaflet-tooltip-left:before{border-left-color:var(--card)}.leaflet-tooltip-right:before{border-right-color:var(--card)}
   @media(max-width:800px){.mapwrap{border-color:var(--line);box-shadow:0 2px 10px rgba(0,0,0,.5)}}
+  /* fondo azul marino con circuito */
+  html{background:#162639}
+  body{background:transparent}
+  #bg{position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;background:#162639 url(bg.svg) 0 0/600px 600px repeat}
+  aside{background:transparent}
+  .mapcol{background:transparent!important}
 </style>
 </head>
 <body>
+<div id="bg" aria-hidden="true"></div>
 <header><div class="ht"><h1>Zonas de envío · Jánova Médica</h1><span>Confort diseñado para tu salud © 2026</span></div><img class="logo" src="icons/logo.png" alt="Jánova Médica" width="48" height="48"></header>
 <div class="wrap">
 <aside>
